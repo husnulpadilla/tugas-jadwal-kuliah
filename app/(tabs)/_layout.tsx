@@ -1,35 +1,18 @@
 import { Tabs } from 'expo-router';
-import React from 'react';
-
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import AnimatedTabIcon from '../../components/AnimatedTabIcon';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
         headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
+        tabBarActiveTintColor: '#0a5cd8',
+        tabBarInactiveTintColor: '#999',
+      }}
+    >
+      <Tabs.Screen name="index" options={{ title: 'Ringkasan', tabBarIcon: ({ color, size, focused }) => (<AnimatedTabIcon name="book-outline" color={color} size={size} focused={focused} />) }} />
+      <Tabs.Screen name="pertemuan" options={{ title: 'Pertemuan', tabBarIcon: ({ color, size, focused }) => (<AnimatedTabIcon name="list-outline" color={color} size={size} focused={focused} />) }} />
+      <Tabs.Screen name="mingguan" options={{ title: 'Mingguan', tabBarIcon: ({ color, size, focused }) => (<AnimatedTabIcon name="calendar-outline" color={color} size={size} focused={focused} />) }} />
     </Tabs>
   );
 }
